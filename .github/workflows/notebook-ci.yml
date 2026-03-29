@@ -1,0 +1,31 @@
+name: CI - Jupyter Notebook Validation
+
+'on':
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-notebooks:
+    name: validate-notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Jupyter and dependencies
+        run: pip install -r requirements.txt jupyter nbconvert
+
+      - name: Validate notebook syntax and execution (dry-run)
+        run: |
+          for notebook in notebooks/*.ipynb; do
+            echo "Validating $notebook"
+            jupyter nbconvert --to notebook --execute --stdout "$notebook" --dry-run
+          done
