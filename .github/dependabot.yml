@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "dependabot"
+    assignees:
+      - "dependabot"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
